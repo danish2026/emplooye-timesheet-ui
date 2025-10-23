@@ -1,0 +1,104 @@
+====================================================================
+EMPLOYEE TIMESHEET TRACKER - FRONTEND SETUP INSTRUCTIONS
+====================================================================
+
+Prerequisites:
+- Node.js (v16 or higher)
+- npm or yarn package manager
+- Backend server running (see backend SETUP_INSTRUCTIONS.txt)
+
+====================================================================
+STEP 1: INSTALL DEPENDENCIES
+====================================================================
+
+Run in employee-timesheet-tracker directory:
+   npm install
+
+====================================================================
+STEP 2: ENVIRONMENT CONFIGURATION
+====================================================================
+
+The .env file is already configured with:
+   VITE_API_BASE_URL=http://localhost:3000
+   VITE_USE_MOCK_DATA=false
+
+If your backend runs on a different URL or port, update .env:
+   VITE_API_BASE_URL=http://your-backend-url:port
+
+To use mock data instead of the real API:
+   VITE_USE_MOCK_DATA=true
+
+====================================================================
+STEP 3: START THE FRONTEND SERVER
+====================================================================
+
+Development mode:
+   npm run dev
+
+Build for production:
+   npm run build
+
+Preview production build:
+   npm run preview
+
+The frontend will start on: http://localhost:5173
+
+====================================================================
+STEP 4: USING THE APPLICATION
+====================================================================
+
+1. Open http://localhost:5173 in your browser
+
+2. You'll see the login page
+
+3. First, register a new user:
+   - Since the UI doesn't have a register page yet, use the backend
+     API directly (see backend SETUP_INSTRUCTIONS.txt Step 4)
+   - Or you can add a register button/page to the frontend
+
+4. Login with your credentials:
+   - Email: your registered email
+   - Password: your registered password
+
+5. After login, you'll be redirected to the dashboard where you can:
+   - View your timesheets
+   - Create new timesheet entries
+   - Edit existing timesheets
+   - Delete timesheets
+   - Filter by date range
+   - Search timesheets
+
+====================================================================
+IMPORTANT NOTES
+====================================================================
+
+1. Make sure the backend server is running before starting the frontend
+
+2. The frontend expects the backend to be on http://localhost:3000
+
+3. All API calls include JWT authentication token automatically
+
+4. Tokens are stored in localStorage and persist across page refreshes
+
+5. If you get CORS errors, make sure:
+   - Backend CORS is enabled (already configured)
+   - Backend FRONTEND_URL in .env matches your frontend URL
+
+====================================================================
+API INTEGRATION DETAILS
+====================================================================
+
+The frontend communicates with the backend through:
+   src/services/apiClient.js
+
+This file handles:
+- Axios instance configuration
+- JWT token attachment to requests
+- Automatic redirect to login on 401 errors
+- Request/response interceptors
+
+The API can be toggled between mock data and real API using:
+   VITE_USE_MOCK_DATA environment variable
+
+====================================================================
+
