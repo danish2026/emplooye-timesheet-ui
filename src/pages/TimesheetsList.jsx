@@ -244,7 +244,7 @@ const TimesheetsList = () => {
           />
           <Input
             label="Search Task"
-            placeholder="Search by task or remarks... (auto-search)"
+            placeholder="Search by task or remarks..."
             value={filters.search}
             onChange={(e) => handleFilterChange('search', e.target.value)}
           />
